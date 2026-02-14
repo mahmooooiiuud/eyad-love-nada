@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Eyad ❤️ Nada</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* قلوب */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: red;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 35px;
+  color: #ff4d6d;
+}
+
+#days {
+  font-size: 22px;
+  margin: 20px;
+  color: #ffccd5;
+}
+
+.gallery img {
+  width: 200px;
+  border-radius: 20px;
+  margin: 10px;
+  transition: 0.4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Eyad ❤️ Nada</h1>
+
+<h2 id="days"></h2>
+
+<p>
+كل سنه وانتي طيبة يا روح قلبي ❤️<br>
+مش عيد الحب هو الي هيخليني احبك 💖<br>
+انا بحبك من ساعه اللحظه الي شوفتك فيها 😍
+</p>
+
+<div class="gallery">
+  <img src="1.jpg">
+  <img src="2.jpg">
+  <img src="3.jpg">
+  <img src="4.jpg">
+  <img src="5.jpg">
+  <img src="6.jpg">
+</div>
+
+<button onclick="playSong()">شغلي الأغنية 🎵</button>
+
+<audio id="song" src="song.m4a"></audio>
+
+<script>
+let startDate = new Date("2025-01-07");
+let today = new Date();
+let diff = today - startDate;
+let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+document.getElementById("days").innerText =
+"عدى " + days + " يوم على حبنا ❤️";
+
+function playSong(){
+  document.getElementById("song").play();
+}
+
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = Math.random()*20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
